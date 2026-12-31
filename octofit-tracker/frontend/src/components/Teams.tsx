@@ -1,11 +1,16 @@
 import { CapabilityCard } from './CapabilityCard.js';
+import { getJson } from '../api/client.js';
 import { useApiData } from '../hooks/useApiData.js';
 
 type Team = { _id?: string; name: string; mascot?: string; members: string[] };
 type TeamsResponse = { teams: Team[] };
 
+function loadTeams() {
+  return getJson<TeamsResponse>('/api/teams');
+}
+
 export default function Teams() {
-  const { data, loading, error } = useApiData<TeamsResponse>('/api/teams');
+  const { data, loading, error } = useApiData(loadTeams);
 
   return (
     <CapabilityCard title="Teams" description="Manage teams and members.">

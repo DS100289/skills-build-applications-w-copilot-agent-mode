@@ -1,11 +1,16 @@
 import { CapabilityCard } from './CapabilityCard.js';
+import { getJson } from '../api/client.js';
 import { useApiData } from '../hooks/useApiData.js';
 
 type Activity = { _id?: string; type: string; minutes: number; points: number };
 type ActivitiesResponse = { activities: Activity[] };
 
+function loadActivities() {
+  return getJson<ActivitiesResponse>('/api/activities');
+}
+
 export default function Activities() {
-  const { data, loading, error } = useApiData<ActivitiesResponse>('/api/activities');
+  const { data, loading, error } = useApiData(loadActivities);
 
   return (
     <CapabilityCard title="Activities" description="Track student activity minutes and points.">
